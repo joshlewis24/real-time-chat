@@ -1,0 +1,205 @@
+.messages-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.messages-list {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Custom scrollbar */
+.messages-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.messages-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.messages-list::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+.message {
+  max-width: 70%;
+  padding: 0.75rem 1rem;
+  border-radius: 18px;
+  animation: messageSlideIn 0.3s ease-out;
+  word-wrap: break-word;
+}
+
+@keyframes messageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.message-username {
+  font-weight: 600;
+  color: #555;
+}
+
+.message-time {
+  color: #888;
+  font-size: 0.7rem;
+}
+
+.message-content {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Own messages */
+.own-message {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.own-message .message-username,
+.own-message .message-time {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Other users' messages */
+.other-message {
+  align-self: flex-start;
+  background: white;
+  border: 1px solid #e1e5e9;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Admin messages */
+.admin-message {
+  align-self: center;
+  background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+  color: #2d3436;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 500;
+  max-width: 80%;
+}
+
+.admin-message .message-username {
+  color: #636e72;
+  font-weight: 700;
+}
+
+/* Admin broadcast messages */
+.admin-broadcast {
+  align-self: center;
+  background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+  color: #2d3436;
+  border: 2px solid #e17055;
+  font-weight: 600;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.admin-broadcast .message-username {
+  color: #2d3436;
+  font-weight: 700;
+}
+
+/* Private messages */
+.private-message {
+  border: 2px solid #00b894;
+  background: #f8f9fa;
+  position: relative;
+}
+
+.private-message::before {
+  content: '🔒 Private';
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  background: #00b894;
+  color: white;
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  align-self: flex-start;
+  max-width: 70%;
+  margin-left: 1rem;
+}
+
+.typing-users {
+  background: #e9ecef;
+  border-radius: 18px;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  color: #6c757d;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 2px;
+}
+
+.typing-dots span {
+  width: 4px;
+  height: 4px;
+  background: #6c757d;
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .message {
+    max-width: 85%;
+  }
+  
+  .messages-list {
+    padding: 0.5rem;
+  }
+}
